@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Лабораторна 5 - Завдання 4</title>
+  </head>
+  <body>
+    <h1>Завдання 4: Шифрування слів</h1>
+
+    <script>
+      // 1. Початковий рядок для демонстрації
+      let originalString =
+        "Це простий приклад шифрування. Кожне слово перемішується, крім першої та останньої літери.";
+
+      /**
+       * Функція, що перемішує середні літери одного слова.
+       * @param {string} word - вхідне слово.
+       * @returns {string} - слово з перемішаною серединою.
+       */
+      function scrambleWord(word) {
+        let len = word.length;
+
+        // 2. Якщо слово коротке (3 літери або менше), його неможливо
+        // перемішати, не чіпаючи першу та останню літеру.
+        // Тому повертаємо його як є.
+        if (len <= 3) {
+          return word;
+        }
+
+        // 3. Виділяємо частини слова
+        let firstLetter = word[0];
+        let lastLetter = word[len - 1];
+        let middle = word.substring(1, len - 1); // Все, що між ними
+
+        // 4. Перемішуємо середню частину
+        // Ми перетворюємо рядок "middle" на масив символів,
+        // перемішуємо масив (алгоритм Фішера-Єйтса)
+        // і з'єднуємо назад у рядок.
+        let middleChars = middle.split("");
+        for (let i = middleChars.length - 1; i > 0; i--) {
+          // Випадковий індекс від 0 до i
+          let j = Math.floor(Math.random() * (i + 1));
+
+          // Міняємо місцями елементи
+          [middleChars[i], middleChars[j]] = [middleChars[j], middleChars[i]];
+        }
+        let scrambledMiddle = middleChars.join("");
+
+        // 5. Збираємо слово назад
+        return firstLetter + scrambledMiddle + lastLetter;
+      }
+
+      // 6. Застосовуємо функцію до кожного слова в рядку
+      // Використовуємо регулярний вираз, щоб знайти всі "слова".
+      // \p{L}+ : шукає послідовність з однієї або більше Unicode-літер (включно з 'і', 'ї', 'є')
+      // /gu : прапорці "global" (знайти всі) та "unicode" (для \p{L})
+      //
+      // Метод .replace() приймає функцію 'scrambleWord' як другий аргумент
+      // і автоматично викликає її для кожного знайденого слова.
+      let scrambledString = originalString.replace(/[\p{L}]+/gu, scrambleWord);
+
+      // 7. Виведення результатів
+      document.write("<p><b>Початковий рядок:</b> " + originalString + "</p>");
+      document.write(
+        "<p><b>Зашифрований рядок:</b> " + scrambledString + "</p>"
+      );
+    </script>
+  </body>
+</html>

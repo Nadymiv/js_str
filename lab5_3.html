@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Лабораторна 5 - Завдання 3</title>
+  </head>
+  <body>
+    <h1>Завдання 3: Програма шифрування (зсув +1)</h1>
+
+    <script>
+      // 1. Визначимо алфавіти (нижній та верхній регістр)
+      // Український алфавіт (33 літери)
+      const lowerAlphabet = "абвгґдеєжзиієїйклмнопрстуфхцчшщьюя";
+      const upperAlphabet = "АБВГҐДЕЄЖЗИІЄЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ";
+
+      // 2. Вхідний рядок для шифрування
+      let originalString =
+        "Це приклад простого шифрування. Остання літера Я переходить в А.";
+
+      // 3. Функція шифрування
+      function encrypt(text) {
+        let result = "";
+
+        // 4. Перебираємо кожен символ у вхідному рядку
+        for (let i = 0; i < text.length; i++) {
+          let char = text[i];
+          let newChar = char; // За замовчуванням символ не змінюється
+
+          // 5. Перевіряємо, чи є символ у нижньому регістрі
+          let lowerIndex = lowerAlphabet.indexOf(char);
+          if (lowerIndex !== -1) {
+            // Знайдено в нижньому регістрі
+            // Знаходимо новий індекс. Оператор % (залишок від ділення)
+            // автоматично обробляє перехід з 'я' (індекс 32) на 'а' (індекс 0)
+            // (32 + 1) % 33 = 0
+            let newIndex = (lowerIndex + 1) % lowerAlphabet.length;
+            newChar = lowerAlphabet[newIndex];
+          } else {
+            // 6. Перевіряємо, чи є символ у верхньому регістрі
+            let upperIndex = upperAlphabet.indexOf(char);
+            if (upperIndex !== -1) {
+              // Знайдено у верхньому регістрі
+              // Логіка та сама, що й для нижнього
+              let newIndex = (upperIndex + 1) % upperAlphabet.length;
+              newChar = upperAlphabet[newIndex];
+            }
+          }
+
+          // 7. Додаємо новий (або старий, якщо це не літера) символ до результату
+          result += newChar;
+        }
+        return result;
+      }
+
+      // 8. Виконуємо шифрування
+      let encryptedString = encrypt(originalString);
+
+      // 9. Виведення результатів
+      document.write("<p><b>Початковий рядок:</b> " + originalString + "</p>");
+      document.write(
+        "<p><b>Зашифрований рядок:</b> " + encryptedString + "</p>"
+      );
+    </script>
+  </body>
+</html>
